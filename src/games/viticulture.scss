@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 .bgagame-viticulture {
   // Board and player board labels, deck counts, cards (vine cards' green
@@ -16,4 +17,11 @@
   :is(#toggle_history_exandable, #history_exandable_count) {
     color: $fg !important;
   }
+}
+
+// Panel and log tokens (purple visitor cards, red wine, lavender grapes and
+// coins…) are drawn for a light background; the dark theme darkened the panel
+// and the log.
+.bgagame-viticulture :is(#logs, #player_boards) .token {
+  filter: $halo;
 }
