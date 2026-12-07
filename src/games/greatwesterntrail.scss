@@ -14,3 +14,12 @@
 .bgagame-greatwesterntrail #gwt_scorepad .score-cell {
   color: $bg-darker;
 }
+
+// Preferences panel (gear above the player panels): the group headers sit on
+// a drawn tan band and the layout buttons on light grey (unselected) or blue
+// (selected). Their text sets no color, so it inherits the dark theme's light
+// text. Restore the light theme's dark ink.
+.bgagame-greatwesterntrail #panel_user_prefs .pref-group,
+.bgagame-greatwesterntrail #gwt_layout_wrapper input + label {
+  color: $bg-darker;
+}
