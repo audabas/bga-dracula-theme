@@ -1,0 +1,7 @@
+@use "icons" as *;
+
+// The panel's first player crown and card count back are dark art drawn for a
+// light panel; the dark theme darkened the panel.
+.bgagame-oriflamme :is(.orf-first-player, .orf-nb-cards-icon) {
+  filter: $halo;
+}
