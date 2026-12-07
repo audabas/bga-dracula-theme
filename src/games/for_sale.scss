@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // A player's bid zone turns beige once they pass, under BGA's white text:
 // keep it set apart, but dark.
@@ -10,4 +11,10 @@
 // text, as in the light theme.
 .bgagame-forsale .current_deck {
   color: $bg-darker;
+}
+
+// The panel's bid gavel is dark red and brown, drawn for a light panel; the
+// dark theme darkened the panel.
+.bgagame-forsale #player_boards .auction_icon {
+  filter: $halo;
 }
