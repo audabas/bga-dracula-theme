@@ -1,7 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Board name tags, fire counters and discard captions are light art under
 // BGA's white text.
 .bgagame-livingforest :is(.lvf_playerboard_name, .lvf_fire_counter_value, .lvf_discard_caption) {
   color: $bg-darker;
+}
+
+// The solitary counter's black yin-yang next to the player area, and the first
+// player token in the panel, are dark on backgrounds the dark theme darkened.
+.bgagame-livingforest :is(.lvf_respanel.lvf_solitary, #player_boards .lvf_fp) {
+  filter: $halo;
 }
