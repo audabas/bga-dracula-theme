@@ -1,7 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Light-point suns (counters and log costs) and the white 3D buttons get
 // BGA's white text.
 .bgagame-photosynthesis :is(.psy_overlay_button, .psy_toolbtn, .psy_suncounter_value, .psy_log_cost) {
   color: $bg-darker;
+}
+
+// Log trees and seeds in the players' colors (dark orange, dark green…) melt
+// into the darkened log. The panel's ones sit on the game's own mini board.
+.bgagame-photosynthesis #logs .psy_log_icon {
+  filter: $halo;
 }
