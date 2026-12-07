@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 .bgagame-thecrew {
   // The task panel and player tables are translucent white: the heading and
@@ -23,4 +24,11 @@
       color: $green;
     }
   }
+}
+
+// The panel's commander portrait and hand count card are dark art drawn for a
+// light panel; the dark theme darkened the panel. They keep their dark glow
+// (the game's is black).
+.bgagame-thecrew #player_boards :is(.panel-commander, .panel-cards > div) {
+  filter: drop-shadow(0 0 2px $bg-darker) $halo;
 }
