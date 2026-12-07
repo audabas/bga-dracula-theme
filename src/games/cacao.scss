@@ -1,6 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // The score sits on a gold coin, under BGA's white text.
 .bgagame-cacao .player_score_value > span {
   color: $bg-darker;
+}
+
+// Panel counters (cacao fruits, coins, water) and the tile piles in the
+// players' colors are dark art drawn for a light panel; the dark theme
+// darkened the panel.
+.bgagame-cacao #player_boards :is([class*="counter-"] > [class*="value-"], .tile-back, .pile-tiles) {
+  filter: $halo;
 }
