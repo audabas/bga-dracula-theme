@@ -1,3 +1,4 @@
+@use "../palette" as *;
 @use "icons" as *;
 
 // Panel icons (exchange tokens, certificates, cow cards, teepees, hazards,
@@ -5,4 +6,11 @@
 // darkened the panel. The halo keeps their colors.
 .bgagame-greatwesterntrail #player_boards .gwt-sprite-small {
   filter: $halo;
+}
+
+// Score pad (opened from the shield icon, slides in at game end): the
+// marker digits set no color, so they inherit the dark theme's light text
+// on the drawn paper. Restore the light theme's dark ink.
+.bgagame-greatwesterntrail #gwt_scorepad .score-cell {
+  color: $bg-darker;
 }
