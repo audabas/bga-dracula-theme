@@ -1,6 +1,12 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Score card values sit in white boxes under BGA's white text.
 .bgagame-supermegaluckybox .smlb_scorecard {
   color: $bg-darker;
+}
+
+// Panel counter icons, a blue moon and a black cross, drawn for a light panel.
+.bgagame-supermegaluckybox :is(.smlb_m_icon, .smlb_x_icon) {
+  filter: $halo;
 }
