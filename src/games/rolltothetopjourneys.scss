@@ -1,8 +1,15 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Numbers written on the pyramid's white bricks, and the "Active Dice" title
 // on the game's translucent white panel (gray on the dark page), get BGA's
 // white text.
 .bgagame-rolltothetopjourneys :is(.field_num, .dice_area_active) {
   color: $bg-darker;
+}
+
+// The panel's first player token is dark brown, drawn for a light panel; the
+// dark theme darkened the panel.
+.bgagame-rolltothetopjourneys #player_boards .first_player {
+  filter: $halo;
 }
