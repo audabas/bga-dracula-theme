@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 .bgagame-lostcities {
   // Expedition colors in the log are inline dark purple, green and blue: only
@@ -16,4 +17,10 @@
   #round_count {
     color: $orange;
   }
+}
+
+// Log expedition icons are shaded art drawn for a light log; the dark theme
+// darkened the log.
+.bgagame-lostcities #logs .logicon-logo {
+  filter: $halo;
 }
