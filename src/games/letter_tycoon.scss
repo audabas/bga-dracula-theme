@@ -1,6 +1,13 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Area labels and the deck count are near-black on the dark page.
 .bgagame-lettertycoon :is(.lettertycoon_deck_info, .lettertycoon_area_label) {
   color: $fg;
+}
+
+// The panel's zeppelin and patent icons are dark art drawn for a light panel;
+// the dark theme darkened the panel.
+.bgagame-lettertycoon :is(.lettertycoon_zeppelin_icon, .lettertycoon_patents_icon) {
+  filter: $halo;
 }
