@@ -22,6 +22,11 @@ $colors: (
 // Colors that exist in the legacy family (the others are Svelte-only)
 $legacy-names: blue purple red green yellow gray darkgray;
 
+// Legacy buttons whose colors a game sets itself, over BGA's color class: kept
+// as the game defines them. Earth's main actions (plant, compost, water, grow)
+// are blue buttons the game paints green, orange, teal and yellow.
+$game-colored: '[class*="ea-main-action"]';
+
 @function sel($names) {
   $legacy: ();
   $svelte: ();
@@ -34,7 +39,7 @@ $legacy-names: blue purple red green yellow gray darkgray;
   @if list.length($legacy) == 0 {
     @return "html .bga-button:is(#{$svelte})";
   }
-  @return "html .bgabutton:is(#{$legacy}), html .bga-button:is(#{$svelte})";
+  @return "html .bgabutton:is(#{$legacy}):not(#{$game-colored}), html .bga-button:is(#{$svelte})";
 }
 
 $all: ();
