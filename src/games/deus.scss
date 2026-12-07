@@ -1,7 +1,20 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Player resource and building boxes are white under BGA's white text
 // (previous theme's fix).
 .bgagame-deus .deus_repeat_counter_section {
   background-color: $bg-light;
+}
+
+// Resource discs, coins, victory points and card backs in the panels and the
+// log, and the building and resource stock on the player boards, are dark art
+// (black for the black player) drawn for a light background; the dark theme
+// darkened those backgrounds.
+.bgagame-deus {
+  #player_boards .deus_resource_indicator,
+  #logs .deus_log_resource,
+  .deus_stock_indicator {
+    filter: $halo;
+  }
 }
