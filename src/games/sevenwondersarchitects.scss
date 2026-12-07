@@ -1,6 +1,13 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // The active player's board turns beige under BGA's white text.
 .bgagame-sevenwondersarchitects .stw_activepl {
   color: $bg-darker;
+}
+
+// Log resource icons (the brown wood logs above all) are drawn for a light
+// log; the dark theme darkened the log.
+.bgagame-sevenwondersarchitects #logs .stw_log_icon {
+  filter: $halo;
 }
