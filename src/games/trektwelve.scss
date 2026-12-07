@@ -1,6 +1,12 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Yellow dice faces show BGA's white text.
 .bgagame-trektwelve .dice.yellow {
   color: $bg-darker;
+}
+
+// The panel's binoculars (show sheet) are black on the darkened panel.
+.bgagame-trektwelve #player_boards .show-sheet-button svg {
+  filter: $invert;
 }
