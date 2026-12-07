@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // The game's near-black text color (`--gnfd_textcolor:#303030`: headers, deck
 // counts) sits on the dark page, as do card tooltips (previous theme's fix).
@@ -7,4 +8,10 @@
 }
 .gnfd_tooltip-text {
   color: $fg;
+}
+
+// The panel's deck icon is a dark card stack drawn for a light panel; the
+// dark theme darkened the panel. The plate icon next to it stays readable.
+.bgagame-gonutsfordonuts #player_boards .gnfd_dc_icon {
+  filter: $halo;
 }
