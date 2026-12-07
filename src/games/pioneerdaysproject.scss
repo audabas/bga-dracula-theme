@@ -1,8 +1,23 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Character cards (name and ability on parchment) under each player's
 // portrait: BGA's white text made them invisible. Dark text, as in the light
 // theme.
 .bgagame-pioneerdaysproject .character {
   color: $bg-darker;
+}
+
+// Panel resources (gold, silver, cattle, favor…) and the cattle and favor
+// tokens on the player boxes are dark art drawn for a light background; the
+// dark theme darkened those backgrounds. The tokens keep their dark drop
+// shadow (the game's is black).
+.bgagame-pioneerdaysproject {
+  #player_boards img:not(.avatar) {
+    filter: $halo;
+  }
+
+  .form-token {
+    filter: drop-shadow(2px 2px 2px $bg-darker) $halo;
+  }
 }
