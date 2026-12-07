@@ -1,0 +1,8 @@
+@use "icons" as *;
+
+// Panel icons (exchange tokens, certificates, cow cards, teepees, hazards,
+// cowboys, coins…) are dark sprites drawn for a light panel; the dark theme
+// darkened the panel. The halo keeps their colors.
+.bgagame-greatwesterntrail #player_boards .gwt-sprite-small {
+  filter: $halo;
+}
