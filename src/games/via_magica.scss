@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Portal rows are light lavender and cyan under BGA's white text (and a gold
 // token count): darkened, as the previous theme did.
@@ -9,4 +10,10 @@
   :is(.vmg_playerportalactiverow, #vmg_myportalactiverow) {
     background-color: $bg-light;
   }
+}
+
+// The panel's crystal and portal counters are dark gray discs that melt into
+// the panel the dark theme darkened.
+.bgagame-viamagica .vmg_player_board_counters > [class$="_icon"] {
+  filter: $halo;
 }
