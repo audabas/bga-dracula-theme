@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 .bgagame-kingoftokyo .player-board {
   // Eliminated players' boards turn light gray under white text: keep them set
@@ -9,5 +10,19 @@
   // Score and star are a dull blue on the dark panel.
   :is(.fa-star, .player_score .player_score_value) {
     color: $cyan;
+  }
+}
+
+// Dark icons on backgrounds the dark theme darkened: the zoom buttons, the
+// Tokyo, berserk and poison tokens, and the monsters on the wickedness track.
+// The game marks states with opacity (disabled zoom, Tokyo marker shown only
+// in Tokyo, monsters hidden at zero wickedness), which the filter leaves alone.
+.bgagame-kingoftokyo {
+  #zoom-controls button,
+  .kot-token,
+  .berserk-token,
+  .poison.token,
+  .monster-icon {
+    filter: $halo;
   }
 }
