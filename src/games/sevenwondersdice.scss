@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Gold coins (inline and in the player panels), the forum and close toggles,
 // the pay preview, the score sheet and the settings panel are light under
@@ -9,4 +10,10 @@
 .bgagame-sevenwondersdice :is(#paypreview_container, #decompress_forum, #compress_forum),
 #custom_settings_panel {
   color: $bg-darker;
+}
+
+// The panel's hourglass is dark purple, drawn for a light panel; the dark
+// theme darkened the panel.
+.bgagame-sevenwondersdice #player_boards .step {
+  filter: $halo;
 }
