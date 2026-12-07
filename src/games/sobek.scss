@@ -1,8 +1,15 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Deck counter on its white badge (invisible under BGA's white text) and the
 // small sign on the parchment score track: dark text, as in the light theme.
 // Both IDs, so `:is()` raises nothing.
 .bgagame-sobek :is(#deck_count, #pi_sign) {
   color: $bg-darker;
+}
+
+// The panel's corruption pot (labels the corruption count) is dark gray,
+// drawn for a light panel; the dark theme darkened the panel.
+.bgagame-sobek #player_boards .corruption_tile {
+  filter: $halo;
 }
