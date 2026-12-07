@@ -1,6 +1,13 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Pile labels on the light parchment banners and the green garden tray.
 .bgagame-abandonallartichokes .artichoke_tray_description {
   color: $bg-darker;
+}
+
+// Panel deck, hand and discard icons are black (and the artichoke dark
+// green), drawn for a light panel; the dark theme darkened the panel.
+.bgagame-abandonallartichokes #player_boards .artichoke_icon {
+  filter: $halo;
 }
