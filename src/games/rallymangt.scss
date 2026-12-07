@@ -1,0 +1,14 @@
+@use "icons" as *;
+
+// Rallyman GT has no dark mode. Dark icons drawn for its white blocks, which
+// the dark theme darkened: the warning counter and the black turn marker on
+// the dice bar, the speed markers in the panels, the dice in the log.
+// The white turn marker stays as it is.
+.bgagame-rallymangt {
+  .warningCounterIcon,
+  .turnMarker.turnblack,
+  #player_boards .iconspeed,
+  #logs .dice-icon {
+    filter: $halo;
+  }
+}
