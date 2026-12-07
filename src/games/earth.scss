@@ -76,6 +76,16 @@ body:has(.bgagame-earth) {
   }
 }
 
+// Status bar buttons: the game picks the white glyph of its icon sheet on
+// BGA's colored buttons and the black one on grey ones. The theme's buttons
+// swap both (dark text on colored, light text on grey): the icons follow the
+// text. The invalid (orange) and main-action buttons keep the game's own colors
+// (components/button), so its glyph choice too, as do the action color chips
+// inside a button.
+.bgagame-earth #maintitlebar_content .bgabutton:not(.bx-top-button-invalid, [class*="ea-main-action-id-color-"]) [class*="ea-icon-"]:not(.ea-main-action-id-color *) {
+  filter: $invert;
+}
+
 // Black log glyphs (soil, growth, sprout…) on the darkened log: inverted like
 // the dialog ones above.
 .bgagame-earth #logs [class*="ea-icon-"] {
