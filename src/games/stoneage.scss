@@ -1,0 +1,8 @@
+@use "icons" as *;
+
+// Panel icons (workers, resources, levels, buildings, cards, the tamed
+// mammoth…) are dark art drawn for a light panel; the dark theme darkened it.
+// The tools sit in the game's own dark bar and stay as they are.
+.bgagame-stoneage #player_boards :is(.sta_counter, .sta_boardblock) > .sa_icon {
+  filter: $halo;
+}
