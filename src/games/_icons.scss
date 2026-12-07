@@ -1,9 +1,9 @@
 @use "../palette" as *;
 
 // Treatments for dark game icons (data and controls) that the official dark
-// theme left on a background it darkened (`issues/04`, chosen game by game).
-// A thin light halo outlines an icon without changing its colors, at Catan's
-// strength.
+// theme left on a background it darkened, chosen game by game.
+// A thin light halo outlines an icon without changing its colors (Catan's
+// panel icons set its strength).
 $halo: drop-shadow(0 0 1px $fg) drop-shadow(0 0 2px $fg);
 // Single-color dark glyphs turn light; the hue rotation keeps a colored one's hue.
 $invert: invert(1) hue-rotate(180deg);

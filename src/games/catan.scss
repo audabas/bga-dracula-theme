@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // The new-edition popin's buttons are light orange under BGA's white text.
 // The popin lives outside `.bgagame-catan`; the class is the game's own.
@@ -15,7 +16,6 @@
 // gray of a bonus nobody holds is a filter, so it is combined with the halo.
 // `#player_boards` is needed to beat the game's own filter rules; each state
 // adds a class, so the cascade holds by specificity whatever the build's order.
-$halo: drop-shadow(0 0 1px $fg) drop-shadow(0 0 2px $fg);
 
 .bgagame-catan #player_boards .cat_panel_prim_icons {
   filter: $halo;
