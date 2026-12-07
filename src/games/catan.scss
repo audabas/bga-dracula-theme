@@ -5,3 +5,26 @@
 .cat_btn_wb {
   color: $bg-darker;
 }
+
+// The player panels' main icons (resource and development cards, longest road,
+// largest army, Cities & Knights' victory points) are dark art drawn for a
+// light panel; the dark theme darkened the panel. A thin light halo outlines
+// them without changing their art: inversion turned the colored icons into
+// negatives. Both editions share these classes and only swap the sprite.
+// The game's own state marks stay: dimmed `.empty` is opacity, untouched; the
+// gray of a bonus nobody holds is a filter, so it is combined with the halo.
+// `#player_boards` is needed to beat the game's own filter rules; each state
+// adds a class, so the cascade holds by specificity whatever the build's order.
+$halo: drop-shadow(0 0 1px $fg) drop-shadow(0 0 2px $fg);
+
+.bgagame-catan #player_boards .cat_panel_prim_icons {
+  filter: $halo;
+
+  &:is(.cat_stock_path, .cat_stock_army) {
+    filter: grayscale(100%) $halo;
+
+    &.cat_owner {
+      filter: $halo;
+    }
+  }
+}
