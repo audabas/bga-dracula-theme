@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Ark Nova has no dark mode: its light panels and badges get BGA's white text,
 // and its log text stays black on our dark log.
@@ -35,4 +36,10 @@
   .level-II {
     color: $pink;
   }
+}
+
+// Panel icons (money, reputation, conservation, appeal, X-tokens) are gray
+// and black art drawn for a light panel; the dark theme darkened the panel.
+.bgagame-arknova #player_boards .arknova-icon {
+  filter: $halo;
 }
