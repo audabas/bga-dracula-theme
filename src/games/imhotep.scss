@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Site boards, supply-board names and the beige status strip (round counter,
 // variant in play) are light art under BGA's white text (previous theme's
@@ -6,4 +7,10 @@
 .bgagame-imhotep :is(.boards-col-wrapper, .supply-board .player-name),
 .bgagame-imhotep #status_bar {
   color: $bg-darker;
+}
+
+// The black player's stone cubes in the log melt into the darkened log; the
+// white player's stay readable.
+.bgagame-imhotep #logs .cube-black {
+  filter: $halo;
 }
