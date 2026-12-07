@@ -1,6 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Trick counts sit in the light player slots under BGA's white text.
 .bgagame-papayoo .player_info {
   color: $bg-darker;
+}
+
+// The Papayoo suit indicator (purple diamond, red heart…) is dark on the
+// darkened page. The game dims it with opacity before the roll, which the
+// filter leaves alone.
+.bgagame-papayoo #dicevalue [class^="face"]::before {
+  filter: $halo;
 }
