@@ -25,3 +25,11 @@
 .bgagame-greatwesterntrail #panel_user_prefs .block-user-pref-radio input + label {
   color: $bg-darker;
 }
+
+// Turn order pills (above the board, and the bidding cards at game start):
+// translucent white, grey while bidding, light blue when active. The rank
+// (1st, 2nd…) and the starting reward set no color, so they inherit the dark
+// theme's light text. The sprite digits keep their own white.
+.bgagame-greatwesterntrail #gwt_bid_order .bid-wrapper {
+  color: $bg-darker;
+}
