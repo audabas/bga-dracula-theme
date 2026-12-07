@@ -1,7 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // House numbers and score counters written on the white sheet, and the plan
 // status badges on the light panels, get BGA's white text.
 .bgagame-welcometo :is(.house-number, .score-counter, [class^="plan-status-"]) {
   color: $bg-darker;
+}
+
+// The panel's house count is a black house under a light number, on the
+// darkened panel: the whole badge turns light, the number with it.
+.bgagame-welcometo #player_boards .houses-status {
+  filter: $invert;
 }
