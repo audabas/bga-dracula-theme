@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // The game has no dark mode: its translucent white counters, help buttons and
 // help popup get BGA's white text (previous theme's fix). `html` breaks the
@@ -21,4 +22,9 @@ html {
 // above keep light text on their darkened pills.
 .bgagame-castleofmadkingludwig .player-board {
   color: $bg-darker;
+}
+
+// The market's zoom magnifier is black on the darkened page.
+.bgagame-castleofmadkingludwig .ca_price_zoom {
+  filter: $invert;
 }
