@@ -1,8 +1,15 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // The light main board, beige player panels and score markers get BGA's white
 // text (previous theme's text fix; its panel darkening is dropped since the
 // panel icons are drawn for the beige).
 .bgagame-ultimaterailroads :is(#thething, .player_board_inner, .scoring_marker) {
   color: $bg-darker;
+}
+
+// Log pieces in the blue player's color (meeples, industry markers, heads)
+// melt into the darkened log; the other colors are bright enough.
+.bgagame-ultimaterailroads #logs [class*="_0000ff"] {
+  filter: $halo;
 }
