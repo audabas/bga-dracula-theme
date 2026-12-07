@@ -1,7 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Zone labels (deck, discard, hand, collections) on the game's translucent
 // white pills: dark text, as in the light theme. Player names keep their color.
 .bgagame-cubirds .block_title {
   color: $bg-darker;
+}
+
+// The panel's hand count icon is a dark card back drawn for a light panel;
+// the dark theme darkened the panel.
+.bgagame-cubirds #player_boards .hand_card_container {
+  filter: $halo;
 }
