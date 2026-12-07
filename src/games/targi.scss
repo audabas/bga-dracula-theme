@@ -1,6 +1,17 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Card names and texts sit on light sand art under BGA's white text.
 .bgagame-targi .card {
   color: $bg-darker;
+}
+
+// Panel and log goods (pepper, salt, dates, gold, points) are dark brown
+// discs drawn for a light background; the dark theme darkened the panel and
+// the log.
+.bgagame-targi {
+  #player_boards .tar_ware_board,
+  #logs .logicon {
+    filter: $halo;
+  }
 }
