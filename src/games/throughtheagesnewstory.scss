@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 .bgagame-throughtheagesnewstory {
   // The "Activate" link on a leader card's white banner gets our cyan link
@@ -9,5 +10,15 @@
   // The "(First player)" notice stays black on the darkened player area.
   .firstplayernotice {
     color: $fg;
+  }
+}
+
+// The panel's unhappy face and colonization ship, and the military deck's
+// card back next to its count, are dark art drawn for a light background; the
+// dark theme darkened those backgrounds.
+.bgagame-throughtheagesnewstory {
+  #player_boards .tta_icon:is(.unhappy, .colonization),
+  .card-back.military::before {
+    filter: $halo;
   }
 }
