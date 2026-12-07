@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Bank amounts (beige art), the gray panel labels, and the plantation and
 // quarry stocks and quarry discounts on the gray supply panels: mid gray or
@@ -7,4 +8,11 @@
 .bgagame-puertorico :is(.tiles_label, .rock),
 .bgagame-puertorico :is(#bank span, #plantations) {
   color: $bg-darker;
+}
+
+// Panel icons (barrels, doubloons, colonists, shipping points, nobles) are
+// dark art drawn for a light panel; the dark theme darkened the panel. The
+// goods supply and the ships keep theirs on the game's own art.
+.bgagame-puertorico #player_boards [class*="panelicon_"] {
+  filter: $halo;
 }
