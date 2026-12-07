@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 .bgagame-notalone {
   // Zone headings (Artemia, discard) are black on the dark page.
@@ -8,5 +9,16 @@
   // "Assimilation token" in the log is dark purple.
   .assimilationCounterName {
     color: $purple;
+  }
+}
+
+// Will cubes (panel and log) and the card and deck counts' card backs are
+// dark art drawn for a light background; the dark theme darkened the panel
+// and the log.
+.bgagame-notalone {
+  #logs .will-icon,
+  .willCounters .stockitem,
+  :is(.cardsCount, .deckCount)::before {
+    filter: $halo;
   }
 }
