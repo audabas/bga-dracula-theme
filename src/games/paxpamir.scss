@@ -1,0 +1,12 @@
+@use "icons" as *;
+
+// Panel icons (black and blue cylinders, rupees, suits, loyalty) and log
+// tokens are dark art drawn for a light background; the dark theme darkened
+// the panel and the log. The halo replaces the tokens' soft dark shadow, which
+// the dark log hides anyway; the card thumbnails in the log stay as they are.
+.bgagame-paxpamir {
+  #player_boards .pp_icon,
+  #logs .pp_log_token:not(.pp_card_side) {
+    filter: $halo;
+  }
+}
