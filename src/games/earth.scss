@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Earth has no dark mode: its white counters, card cost bubbles, panel pills,
 // option panel, shortcut and hand menus and score pad keep their light look
@@ -73,4 +74,10 @@ body:has(.bgagame-earth) {
       color: $red;
     }
   }
+}
+
+// Black log glyphs (soil, growth, sprout…) on the darkened log: inverted like
+// the dialog ones above.
+.bgagame-earth #logs [class*="ea-icon-"] {
+  filter: $invert;
 }
