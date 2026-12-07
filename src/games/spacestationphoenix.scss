@@ -1,7 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Player boards are a light lavender gradient (game art, its icons drawn for
 // it) under BGA's white text: dark text keeps them as designed.
 .bgagame-spacestationphoenix .player-board {
   color: $bg-darker;
+}
+
+// The panel icons (score, resources, humanoids) are white badges on the
+// game's lavender panel, light on light: they turn dark, digits included.
+.bgagame-spacestationphoenix #player_boards .ssp-icon {
+  filter: $invert;
 }
