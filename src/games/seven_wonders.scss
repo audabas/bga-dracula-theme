@@ -1,6 +1,13 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Edifice costs on their yellow coins: dark text, as in the light theme.
 .bgagame-sevenwonders .edifice-cost {
   color: $bg-darker;
+}
+
+// Log resources (ore, loom, clay, stone…) and the military defeat shields on
+// the player areas are dark sprites on backgrounds the dark theme darkened.
+.bgagame-sevenwonders :is(#logs .siconmini, .sw_military .sicon_shield) {
+  filter: $halo;
 }
