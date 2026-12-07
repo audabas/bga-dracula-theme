@@ -1,7 +1,14 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Map destination tags, cards (destination cards' titles included, award
 // postcards) and turn markers are white art under BGA's white text.
 .bgagame-trekkingtheworld :is(.playerTurn, .endGame, .destination p, .journeyCard, .destinationFront .card_title, .destinationCard, .postcard) {
   color: $bg-darker;
+}
+
+// Log souvenir cubes (red and blue wood) are drawn for a light log; the dark
+// theme darkened the log. The panel's cubes sit on the game's own suitcase.
+.bgagame-trekkingtheworld #logs .cubeIcon {
+  filter: $halo;
 }
