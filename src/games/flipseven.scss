@@ -1,6 +1,12 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // The deck's card count sits in a white badge under BGA's white text.
 .bgagame-flipseven .f7_card_count {
   color: $bg-darker;
+}
+
+// The zoom magnifiers are black on the darkened page.
+.bgagame-flipseven .f7_zoom_icon {
+  filter: $invert;
 }
