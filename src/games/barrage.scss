@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Barrage has no dark mode: its light surfaces get BGA's white text.
 .bgagame-barrage {
@@ -31,4 +32,11 @@
   #tour-slide-footer:not(#_) {
     background-color: $bg-dark;
   }
+}
+
+// Panel and log structures, workers and icons come in the companies' dark
+// colors (black, teal, gray) or are dark art (victory points, wrench), drawn
+// for a light background; the dark theme darkened the panel and the log.
+.bgagame-barrage :is(#player_boards, #logs) :is(.barrage-meeple, .barrage-icon) {
+  filter: $halo;
 }
