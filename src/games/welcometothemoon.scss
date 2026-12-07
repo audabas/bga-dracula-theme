@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 .bgagame-welcometothemoon {
   // Numbers written on the white sheet, score slots, card numbers on their
@@ -14,4 +15,10 @@
 }
 .welcometothemoon_popin_container {
   color: $bg-darker;
+}
+
+// The panel's system errors badge is a dark red octagon under a white count,
+// on the darkened panel: the whole badge turns light, the count with it.
+.bgagame-welcometothemoon .system-errors-status {
+  filter: $invert;
 }
