@@ -1,0 +1,8 @@
+@use "icons" as *;
+
+// Log resources and building types (dark red brick, navy and magenta
+// buildings) and the money bag by the card slots are drawn for a light
+// background; the dark theme darkened the log and the page.
+.bgagame-tinytowns :is(#logs .tts-icon, .tts-icon-exp1) {
+  filter: $halo;
+}
