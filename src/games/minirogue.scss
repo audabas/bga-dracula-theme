@@ -1,0 +1,7 @@
+@use "icons" as *;
+
+// Log room and character icons (sprite in `::before`) are dark teal, red and
+// green, drawn for a light log; the dark theme darkened the log.
+.bgagame-minirogue #logs .mnr-icon::before {
+  filter: $halo;
+}
