@@ -1,4 +1,5 @@
 @use "../palette" as *;
+@use "icons" as *;
 
 // Tapestry has no dark mode.
 .bgagame-tapestry {
@@ -24,4 +25,10 @@
   .track_color_3 {
     color: $red;
   }
+}
+
+// Panel resource and card counters (space tiles, food, culture, workers…)
+// are dark icons drawn for the beige panel that the rule above darkens.
+.bgagame-tapestry .miniboard .counter {
+  filter: $halo;
 }
