@@ -1,0 +1,7 @@
+@use "icons" as *;
+
+// The fire mode icon above the pyramid is a dark red flame on the darkened
+// page.
+.bgagame-flamingpyramids .py_fire_mode {
+  filter: $halo;
+}
