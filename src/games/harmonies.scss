@@ -1,0 +1,7 @@
+@use "icons" as *;
+
+// Log token icons (red, brown, gray, teal…) are drawings of the game's tokens
+// made for a light log; the dark theme darkened the log.
+.bgagame-harmonies #logs .colored-token {
+  filter: $halo;
+}
