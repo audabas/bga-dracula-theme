@@ -1,23 +1,76 @@
 @use "../palette" as *;
 
-// Earth has no dark mode: its white counters, panel pills, option panel,
-// shortcut and hand menus, score pad and popins keep their light look under
-// BGA's white text.
+// Earth has no dark mode: its white counters, card cost bubbles, panel pills,
+// option panel, shortcut and hand menus and score pad keep their light look
+// under BGA's white text.
 // Dark text on them (the previous theme inverted or darkened them instead).
 .bgagame-earth {
   .ea-counter,
+  .ea-card-cost,
   .ea-player-panel-pill:not(.ea-objective-button), // those are dark blue
   .ea-option-panel,
   #ea-shortcut-area,
   #ea-area-card-hand-config,
   #ea-area-card-hand-config-control,
-  #ea-scorepad,
-  .custom_popin {
+  #ea-scorepad {
     color: $bg-darker;
   }
 
   // Black, on the page background.
   .ea-show-icon-help {
     color: $fg;
+  }
+}
+
+// Game dialogs (card and objective detail, welcome message, germinate,
+// claimed Fauna card) are attached to the body, outside `.bgagame-earth`.
+// Their white panel and the white veil behind it are too large to stay light:
+// Dracula surfaces, BGA's light text kept.
+body:has(.bgagame-earth) {
+  .custom_popin {
+    background: $bg;
+  }
+
+  // The veil's white is an inline style.
+  .custom_popin_underlay {
+    background-color: $bg-darker !important;
+  }
+
+  // Black and #555 on hover, both !important in the game.
+  :is(.custom_popin_closeicon, .custom_popin_helpicon) {
+    color: $fg !important;
+  }
+
+  &.notouch-device :is(.custom_popin_closeicon, .custom_popin_helpicon):hover {
+    color: $pink !important;
+  }
+
+  .ea-dialog-card-detail-jumper .ea-dialog-card-detail-jump-selected {
+    border-color: $fg;
+  }
+
+  // Black glyphs (points leaf, soil…) next to the values; the cards' own
+  // icons are left alone.
+  .custom_popin [class*="ea-icon-"]:not(.ea-card *) {
+    filter: invert(1);
+  }
+
+  // Hand card flags. Colorblind mode keeps its own hues, only its blue fades.
+  .ea-dialog-card-detail-grid [data-card-tag="1"] {
+    color: $cyan;
+  }
+
+  .ea-colorblind-inactive & .ea-dialog-card-detail-grid {
+    [data-card-tag="0"] {
+      color: $green;
+    }
+
+    [data-card-tag="1"] {
+      color: $orange; // brown in the game
+    }
+
+    [data-card-tag="2"] {
+      color: $red;
+    }
   }
 }
