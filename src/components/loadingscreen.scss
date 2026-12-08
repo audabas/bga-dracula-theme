@@ -1,0 +1,45 @@
+@use "../palette" as *;
+
+// Loading screen, inside the game iframe (opening a table, spectator view,
+// replay), and the same bar under the log when replaying from a log entry
+// (#log_history_status). BGA paints the fill with --palette-bga-link (`$cyan`
+// here) under light text: darkened. Its rules are `html.dark .x` / `html.dark #id`,
+// hence `:not(#_)`.
+
+// Track: flat, darker than the fill so the progress shows
+.ui-progress-bar:not(#_) {
+  background: $bg-dark;
+}
+
+// Fill: dark stripes over `$comment` (light ones would drop the text contrast)
+.ui-progress:not(#_) {
+  background-color: $comment;
+  background-image: repeating-linear-gradient(-45deg, #0000, #0000 1rem, #{$bg-darker}33 1rem, #{$bg-darker}33 2rem);
+}
+
+#images_status_text:not(#_) {
+  text-shadow: 0 1px $bg-darker;
+}
+
+// Help panel shown when loading is slow
+#progress-bar__additional-context-wrapper:not(#_) {
+  background-color: $bg;
+  color: $fg;
+}
+
+// Chevron toggle: a `fa-square` behind a `$red` chevron; `$red` on BGA's
+// `$comment` square (and hover background) is unreadable
+#progress-bar__additional-context__toggle-button {
+  .fa-square {
+    color: $current-line;
+  }
+
+  &:hover {
+    background-color: transparent;
+
+    .fa-chevron-down,
+    .fa-chevron-up {
+      color: $pink;
+    }
+  }
+}
