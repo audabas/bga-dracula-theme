@@ -1,5 +1,6 @@
 @use "../palette" as *;
 @use "icons" as *;
+@use "bx-dialog" as *;
 
 // Earth has no dark mode: its white counters, card cost bubbles, panel pills,
 // option panel, shortcut and hand menus and score pad keep their light look
@@ -24,27 +25,9 @@
 }
 
 // Game dialogs (card and objective detail, welcome message, germinate,
-// claimed Fauna card) are attached to the body, outside `.bgagame-earth`.
-// Their white panel and the white veil behind it are too large to stay light:
-// Dracula surfaces, BGA's light text kept.
+// claimed Fauna card).
 body:has(.bgagame-earth) {
-  .custom_popin {
-    background: $bg;
-  }
-
-  // The veil's white is an inline style.
-  .custom_popin_underlay {
-    background-color: $bg-darker !important;
-  }
-
-  // Black and #555 on hover, both !important in the game.
-  :is(.custom_popin_closeicon, .custom_popin_helpicon) {
-    color: $fg !important;
-  }
-
-  &.notouch-device :is(.custom_popin_closeicon, .custom_popin_helpicon):hover {
-    color: $pink !important;
-  }
+  @include bx-dialog;
 
   .ea-dialog-card-detail-jumper .ea-dialog-card-detail-jump-selected {
     border-color: $fg;

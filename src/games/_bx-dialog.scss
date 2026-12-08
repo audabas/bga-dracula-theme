@@ -1,0 +1,26 @@
+@use "../palette" as *;
+
+// Game dialogs of the games built on the BX framework (Earth, Draft & Write
+// Records): `.custom_popin`, attached to the body outside `.bgagame-<game>`.
+// Their white panel and the white veil behind it are too large to stay light:
+// Dracula surfaces, BGA's light text kept.
+// Include it in a `body:has(.bgagame-<game>)` block.
+@mixin bx-dialog {
+  .custom_popin {
+    background: $bg;
+  }
+
+  // The veil's white is an inline style.
+  .custom_popin_underlay {
+    background-color: $bg-darker !important;
+  }
+
+  // Black and #555 on hover, both !important in BX.
+  :is(.custom_popin_closeicon, .custom_popin_helpicon) {
+    color: $fg !important;
+  }
+
+  &.notouch-device :is(.custom_popin_closeicon, .custom_popin_helpicon):hover {
+    color: $pink !important;
+  }
+}

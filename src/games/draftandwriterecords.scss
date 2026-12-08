@@ -1,8 +1,20 @@
 @use "../palette" as *;
+@use "bx-dialog" as *;
 
 // Light surfaces in the play area (shortcut menu, sheets) get BGA's white text.
 // The previous theme darkened all of `.bgagame-draftandwriterecords`, which
 // also hit the status bar: scoped to the play area.
 .bgagame-draftandwriterecords #game_play_area {
   color: $bg-darker;
+}
+
+// Card detail dialog (a single card, or a player's accomplishments).
+body:has(.bgagame-draftandwriterecords) {
+  @include bx-dialog;
+
+  // The player's name in the accomplishments title keeps its player color,
+  // with the light halo BGA gives it in the panels.
+  .custom_popin_title [style*="color"] {
+    text-shadow: 0 0 1px $fg, 0 0 2px $fg, 0 0 3px $fg;
+  }
 }
