@@ -1,0 +1,76 @@
+@use "../palette" as *;
+
+// Light blocks the game paints itself, without a text color, so they inherit
+// the dark theme's light text. Restore the light theme's dark ink.
+.bgagame-nemesisretaliation {
+  .character-tile .show-deck, // "Show deck content", when choosing a character
+  #nemesis-board-controls div, // board zoom
+  #pagesubtitle .trade-offer :is(h3, li, .counter-offer-pending),
+  #player_boards .player-board.dead::before, // skull of a dead player
+  #logs .notif_newUndoableStep .roundedbox {
+    color: $bg-darker;
+  }
+}
+
+// What the game attaches, or can slide, outside `.bgagame-nemesisretaliation`.
+body:has(.bgagame-nemesisretaliation) {
+  // Same light blocks: gains and losses sliding between the title bar and the
+  // panels, and the undo steps of the chat window's log.
+  .counter-animation,
+  .chatwindowlogs_zone .notif_newUndoableStep .roundedboxinner {
+    color: $bg-darker;
+  }
+
+  // Game dialogs (deck content, rooms, trade offers): beige title, grey panel,
+  // white veil. Dracula surfaces, BGA's light text kept. The game styles each
+  // dialog by its ID (and the veil inline), hence the !important.
+  .nemesis_popin_underlay {
+    background-color: $bg-darker !important;
+  }
+
+  .nemesis_popin {
+    background-color: $bg !important;
+
+    h2 {
+      background: $bg-dark !important;
+      border-color: $comment !important;
+
+      // The player's name keeps its player color, with the light halo BGA
+      // gives it in the panels.
+      [style*="color"] {
+        text-shadow: 0 0 1px $fg, 0 0 2px $fg, 0 0 3px $fg;
+      }
+    }
+
+    h3 {
+      background-color: $bg-light !important;
+      border-color: $comment !important;
+      color: $fg !important;
+    }
+  }
+
+  #popin_tradeOffer {
+    #trade-offer-footer {
+      background: $bg-dark;
+      border-color: $comment;
+    }
+
+    ul li {
+      background: $bg-lighter;
+      border-color: $comment;
+    }
+
+    ul li.selected,
+    ul li.selected li {
+      background: $green;
+      color: $bg-darker;
+    }
+  }
+
+  // Selected choice (weapon, player, slot…): the game paints the button green,
+  // which the theme's flat buttons (components/button) covered.
+  .bgabutton.action-button.selected {
+    background: $green;
+    color: $bg;
+  }
+}
