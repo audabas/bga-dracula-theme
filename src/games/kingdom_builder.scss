@@ -10,3 +10,23 @@
     color: $fg;
   }
 }
+
+// Location tile descriptions, yellow under BGA's white text: the "Choose the
+// location tile" dialog (players only) and the board's location tooltips.
+// Both live outside `.bgagame-kingdombuilder`. Dracula surfaces, BGA's light
+// text kept.
+body:has(.bgagame-kingdombuilder) {
+  #popin_chooseTile {
+    background-color: $bg-dark;
+    border-color: $comment;
+  }
+
+  :is(#popin_chooseTile_contents, .dijitTooltip) .tile-prompt {
+    background-color: $bg;
+    border-color: $comment;
+  }
+
+  #popin_chooseTile_contents .tile-prompt:hover {
+    background-color: $bg-lighter;
+  }
+}
