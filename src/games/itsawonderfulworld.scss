@@ -1,0 +1,14 @@
+@use "../palette" as *;
+
+// "Select all" button (top right of the hand and drafted cards, players
+// only): near-white, white on hover, and sets no color, so it inherits the
+// dark theme's light text. Restore the light theme's dark ink.
+.bgagame-itsawonderfulworld .iww-selectAll {
+  color: $bg-darker;
+}
+
+// The game forces black text on every player panel, for its light
+// illustrations; the spectators box has none and is darkened.
+.bgagame-itsawonderfulworld #spectatorbox {
+  color: $fg;
+}
