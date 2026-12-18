@@ -1,0 +1,45 @@
+@use "../palette" as *;
+
+// The game paints beige paper over the whole page, in every theme, and its
+// panels and player zones are translucent white over it: BGA's light text
+// inherited everywhere (score, " (copy …)", chili counter). The player asked
+// for a dark table (2026-12-18): Dracula surfaces, BGA's light text kept.
+// The game class sits on `#leftright_page_wrapper`, inside the body.
+body:has(.bgagame-pilipili) {
+  background: $bg-dark;
+}
+
+.bgagame-pilipili {
+  // White .5 forced by the game: back to the panel color every other game uses.
+  .player-board {
+    background: var(--game-bga-player-panel-background) !important;
+  }
+
+  // Player zones: white .4, the active player's .8. `.mf_zone_nobg` (the
+  // trick in play, the hands) stays transparent. The normal zone stays close to
+  // the table so the active one stands out.
+  .mf_zone:not(.mf_zone_nobg) {
+    background-color: $bg;
+  }
+
+  .mf_zone_highlight:not(.mf_zone_nobg) {
+    background-color: $current-line;
+  }
+
+  // Zone title (" (copy …)" for the copycat mission). Player names keep their
+  // player color, with the light halo BGA gives them in the panels.
+  .mf_playerboard [style*="color"] {
+    text-shadow: 0 0 1px $fg, 0 0 2px $fg, 0 0 3px $fg;
+  }
+
+  // "Tricks" / "Bet": the game's dark grey, made for the white zone.
+  .mf_tablelabel .playername {
+    color: $fg;
+  }
+
+  // Mission help dialog.
+  .mf_popup_content {
+    background-color: $bg;
+    border-color: $comment;
+  }
+}
