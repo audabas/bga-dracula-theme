@@ -5,3 +5,11 @@
 .bgagame-justone #board {
   color: $bg-darker;
 }
+
+// The guesser's input is transparent over the white speech-bubble art. It sets
+// no color, so the browser's field text follows the dark color scheme and turns
+// white. Restore the light theme's dark ink (form fields don't inherit #board's).
+.bgagame-justone #guess-input {
+  color: $bg-darker;
+  caret-color: $bg-darker;
+}
