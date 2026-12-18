@@ -1,12 +1,14 @@
 @use "../palette" as *;
 @use "icons" as *;
 
-// Bank amounts (beige art), the gray panel labels, and the plantation and
-// quarry stocks and quarry discounts on the gray supply panels: mid gray or
-// BGA's white text that barely shows. IDs and classes sit in separate `:is()`
-// lists, so the IDs raise nothing else.
-.bgagame-puertorico :is(.tiles_label, .rock),
-.bgagame-puertorico :is(#bank span, #plantations) {
+// Bank amounts (beige art), the gray panel labels, the plantation and quarry
+// stocks and quarry discounts on the gray supply panels, the available role
+// names on the board's parchment scroll and the colonist ship's count (white
+// halo on the ship art): mid gray or BGA's white text that barely shows.
+// Struck-out roles keep the game's own gray. IDs and classes sit in separate
+// `:is()` lists, so the IDs raise nothing else.
+.bgagame-puertorico :is(.tiles_label, .rock, .role_block),
+.bgagame-puertorico :is(#bank span, #plantations, #colonists_ship) {
   color: $bg-darker;
 }
 
@@ -15,4 +17,11 @@
 // goods supply and the ships keep theirs on the game's own art.
 .bgagame-puertorico #player_boards [class*="panelicon_"] {
   filter: $halo;
+}
+
+// Building, plantation and role tooltips: a plain beige block under BGA's
+// light text. They live outside `.bgagame-puertorico`. Dracula surface, light
+// text kept; the card art inside is untouched.
+body:has(.bgagame-puertorico) :is(.buildingtt, .plantationtt, .rolett) {
+  background-color: $bg;
 }
