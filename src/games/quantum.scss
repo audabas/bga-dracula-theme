@@ -1,0 +1,50 @@
+@use "../palette" as *;
+@use "icons" as *;
+
+// The game paints brushed metal over the whole page, in every theme, with
+// translucent white blocks and panels over it: BGA's light text barely shows.
+// The player asked for a dark table (2026-12-21): Dracula surfaces, BGA's light
+// text kept. The game class sits on `#leftright_page_wrapper`, inside the body.
+body:has(.bgagame-quantum) {
+  background: $bg-dark;
+
+  // Ship tooltips (outside `.bgagame-quantum`): the ability's grid is dark gray
+  // on the dark tooltip. The ship art keeps its white background.
+  .tipAbility {
+    filter: $invert;
+  }
+
+  // Combat results: dark gray and dark red on the darkened log,
+  // also shown in the log docked to the chat bar (outside `.bgagame-quantum`).
+  .combatLog {
+    color: $fg;
+  }
+
+  .combatWin {
+    color: $red;
+  }
+}
+
+.bgagame-quantum {
+  // White .75 forced by the game: back to the panel color every other game uses.
+  .player-board {
+    background: var(--game-bga-player-panel-background);
+  }
+
+  // "Domination" / "Research": the game's mid gray, made for the white panel.
+  .dieLabel {
+    color: $fg;
+  }
+
+  // Available cards and remaining cards in the deck.
+  :is(#commands, #gambits, #deckWindow) {
+    background-color: $bg;
+    border-color: $comment;
+    box-shadow: none;
+  }
+
+  // Night blue, made for the metal between the log entries.
+  #logs .timestamp {
+    color: $fg;
+  }
+}
