@@ -1,0 +1,7 @@
+@use "../palette" as *;
+
+// "This is the last round!", in the empty market zone: the game sets no color,
+// so BGA's light text sits on its off-white table background.
+.bgagame-faraway .mf_zone_info {
+  color: $bg-darker;
+}
