@@ -1,0 +1,29 @@
+@use "../palette" as *;
+
+// The game keeps its light sand background in every theme (player's choice,
+// 2026-12-22): only the dark text of the light theme is restored.
+.bgagame-perfectwords {
+  // Status lines written on the sand, "x2 / X" grid (white .4 over the sand).
+  :is(#o-beforetable, #o-aftertable, #o-dbnogrid) {
+    color: $bg-darker;
+  }
+
+  // Word sheet: transparent inputs over white paper art. The game sets no color,
+  // so the browser's field text follows the dark color scheme and turns white.
+  .note-line {
+    color: $bg-darker;
+    caret-color: $bg-darker;
+  }
+
+  // Results: white blocks whose black text is an inline style, which our
+  // near-black rule (components/playercolor) turns light, hence `!important`.
+  .pw-answer-word p[style*="#000000"] {
+    color: $bg-darker !important;
+  }
+}
+
+// Arrow tooltips (outside `.bgagame-perfectwords`): the game's dark blue, made
+// for a light tooltip. `.game_interface` (the body) outranks the game's rule.
+.game_interface .pw-tooltip p {
+  color: $fg;
+}
