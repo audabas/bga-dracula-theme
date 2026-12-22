@@ -13,6 +13,11 @@
 //   gray-300                         -> current-line
 //   gray-141/171/400 (muted)         -> comment
 //   gray-500..950, 78 (text)         -> fg
+html {
+  // `$halo` of games/_icons.scss, used in either theme like the game rules.
+  --dr-h: drop-shadow(0 0 1px #{$fg}) drop-shadow(0 0 2px #{$fg});
+}
+
 html.dark {
   // BGA sets an inline #202126 background on <html>
   background: $bg-dark !important;

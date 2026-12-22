@@ -23,7 +23,7 @@
 }
 
 // Arrow tooltips (outside `.bgagame-perfectwords`): the game's dark blue, made
-// for a light tooltip. `.game_interface` (the body) outranks the game's rule.
-.game_interface .pw-tooltip p {
+// for a light tooltip. The `body:has()` outranks the game's rule.
+body:has(.bgagame-perfectwords) .pw-tooltip p {
   color: $fg;
 }
