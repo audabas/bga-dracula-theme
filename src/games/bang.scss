@@ -7,9 +7,9 @@
 }
 
 // Character cards (on the table and in their tooltip) and popins are light art
-// under inherited white text (previous theme's fix).
+// under inherited white text (previous theme's fix). Tooltips and popins can be
+// outside `.bgagame-bang`; `:where()` names the game without adding specificity.
 .bgagame-bang .player-info,
-.bang-character-tooltip,
-.bang_popin {
+:where(body:has(.bgagame-bang)) :is(.bang-character-tooltip, .bang_popin) {
   color: $bg-darker;
 }

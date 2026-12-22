@@ -6,7 +6,9 @@
 .bgagame-gonutsfordonuts .gnfd_container {
   --gnfd_textcolor: #{$fg};
 }
-.gnfd_tooltip-text {
+// Tooltips can be outside `.bgagame-gonutsfordonuts`; `:where()` names the game
+// without adding specificity.
+:where(body:has(.bgagame-gonutsfordonuts)) .gnfd_tooltip-text {
   color: $fg;
 }
 

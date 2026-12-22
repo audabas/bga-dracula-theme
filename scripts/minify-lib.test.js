@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { minify, gameDifferences } = require("./minify-lib");
+const { minify, gameDifferences, unnamedGameSelectors } = require("./minify-lib");
 
 test("identical rules of different games are merged, even around shared classes", () => {
   const css =
@@ -51,4 +51,11 @@ test("a lost, altered, added or reordered declaration is reported", () => {
 test("swapping rules of two games is not a difference", () => {
   const css = ".bgagame-azul .a{color:red}.bgagame-bang .b{color:#00f}";
   assert.deepEqual(gameDifferences(css, ".bgagame-bang .b{color:#00f}.bgagame-azul .a{color:red}"), []);
+});
+
+test("a game's selector that names no game is reported, general ones aren't", () => {
+  const css =
+    ".playername{color:red}.bgagame-azul .a{color:red}body:has(.bgagame-bang) .b,:where(body:has(.bgagame-bang)) .c{color:red}";
+  assert.deepEqual(unnamedGameSelectors(css), []);
+  assert.deepEqual(unnamedGameSelectors(`${css}.bgagame-bang .d,.bang_popin{color:red}`), [".bang_popin"]);
 });

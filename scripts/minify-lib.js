@@ -113,6 +113,19 @@ function orderMatters(a, b) {
   );
 }
 
+// The games' selectors that name no game: they would also apply on other games' pages, and
+// nothing tells the merging above whose they are. (Rules placed before the first game's
+// `.bgagame-` one count as general, so they aren't seen here.)
+function unnamedGameSelectors(css) {
+  const found = [];
+  eachRule(syntax.parse(splitGames(css)[1]), (rule) =>
+    rule.prelude.children.forEach((selector) => {
+      if (!gamesOf(selector).length) found.push(syntax.generate(selector));
+    })
+  );
+  return found;
+}
+
 // What minifying changed in the games' rules, as messages: a declaration lost, added or altered,
 // or two swapped where their order can matter. Empty means same rendering. The reference is csso
 // without restructuring: values compressed, rules left in the source's order.
@@ -139,4 +152,4 @@ function gameDifferences(css, minified) {
   return problems;
 }
 
-module.exports = { minify, gameDifferences };
+module.exports = { minify, gameDifferences, unnamedGameSelectors };

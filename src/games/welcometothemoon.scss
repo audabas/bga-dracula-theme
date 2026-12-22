@@ -13,7 +13,9 @@
     color: $comment;
   }
 }
-.welcometothemoon_popin_container {
+// Popins can be outside `.bgagame-welcometothemoon`; `:where()` names the game
+// without adding specificity.
+:where(body:has(.bgagame-welcometothemoon)) .welcometothemoon_popin_container {
   color: $bg-darker;
 }
 
